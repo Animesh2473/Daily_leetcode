@@ -1,14 +1,23 @@
 class Solution:
     def minimumAverageDifference(self, nums: list[int]) -> int:
-        total = sum(nums)
-        n = len(nums)
-        left_sum = 0
+        prefix = []
+        val = 0
         min_value,idx = float('inf'),0
-        for i,num in enumerate(nums):
-            left_sum += num
-            right_avg = left_sum//(i+1)
-            left_avg = (total-left_sum)//(n-i-1) if i < n-1 else 0
-            current_avg_diff = abs(right_avg-left_avg)
+        for num in nums:
+            prefix.append(val+num)
+            val += num
+        postfix = []
+        for i in range(len(nums)):
+            postfix.append(prefix[-1]-prefix[i])
+        avg_diff = []
+        for i in range(len(nums)):
+            right_idx = prefix[i]//(i+1)
+            if i == len(nums)-1:
+                left_idx = 0
+            else:
+                left_idx = postfix[i]//(len(nums)-i-1)
+            
+            current_avg_diff = abs(right_idx-left_idx)
             if current_avg_diff < min_value:
                 min_value = current_avg_diff
                 idx = i

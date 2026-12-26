@@ -4,9 +4,9 @@ class Solution:
         n = len(nums)
         left_part = 0
         valid = 0
-        for i in range(len(nums)-1):
-            left_part += nums[i]
-            right_part = total - left_part
+        for i,num in enumerate(nums):
+            left_part += num
+            right_part = total - left_part if i < n-1 else float('inf')
             if left_part >= right_part:
                 valid += 1
 

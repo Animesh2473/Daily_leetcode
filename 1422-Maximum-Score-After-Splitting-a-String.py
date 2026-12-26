@@ -1,6 +1,6 @@
 class Solution:
     def maxScore(self, s: str) -> int:
-        res = []
+        res = 0
         for i in range(len(s)-1):
             left = s[:i+1]
             right = s[i+1:]
@@ -11,8 +11,8 @@ class Solution:
             for num in right:
                 if num == '1':
                     right_score += 1
-            res.append(left_score + right_score)
-        return max(res)
+            res = max(res,left_score+right_score)
+        return res
             
 
 

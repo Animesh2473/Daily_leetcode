@@ -1,9 +1,11 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        # brute force
-        for i in range(len(nums)):
-            other = target - nums[i]
-            sliced = nums[i+1:]
-            if other in sliced:
-                return [i,i + 1 + sliced.index(other)]
+        hash_map = {}
+        for i,num in enumerate(nums):
+            val = target - num
+            if val in hash_map:
+                return [hash_map[val],i]
+            
+            hash_map[num] = i
+
 

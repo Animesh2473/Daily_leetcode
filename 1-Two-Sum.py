@@ -1,9 +1,10 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        d = {}
+        # brute force
         for i in range(len(nums)):
-            n2 = target - nums[i]
-            if n2 in d:
-                return [d[n2],i]
-            d[nums[i]] = i
+            other = target - nums[i]
+            new = nums.copy()
+            sliced = new[i+1:]
+            if other in sliced:
+                return [i,i + 1 + sliced.index(other)]
 

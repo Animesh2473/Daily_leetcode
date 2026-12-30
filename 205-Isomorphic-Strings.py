@@ -2,11 +2,11 @@ class Solution:
     def isIsomorphic(self, s: str, t: str) -> bool:
         hash_map = {}
         r_hash_map = {}
-        for i in range(len(s)):
-            if s[i] in hash_map and hash_map[s[i]] != t[i]:
+        for a,b in zip(s,t):
+            if a in hash_map and hash_map[a] != b:
                 return False
-            if t[i] in r_hash_map and r_hash_map[t[i]] != s[i]:    
+            if b in r_hash_map and r_hash_map[b] != a:    
                 return False
-            hash_map[s[i]],r_hash_map[t[i]] = t[i],s[i]
+            hash_map[a],r_hash_map[b] = b,a
         return True
 

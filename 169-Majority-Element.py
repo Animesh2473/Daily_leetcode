@@ -1,15 +1,8 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
         hash_map = {}
-        max_value,res= 0,0
+        max_val,val = 0,0
         for num in nums:
-            if num in hash_map:
-                hash_map[num] += 1
-            else:
-                hash_map[num] = 1
-        
-        for key,value in hash_map.items():
-            if max_value < value:
-                max_value = value
-                res = key
-        return res
+            hash_map[num] = hash_map.get(num,0) + 1
+            val,max_val = (num,hash_map[num]) if hash_map[num] > max_val else (val,max_val)
+        return val
